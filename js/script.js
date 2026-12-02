@@ -8,7 +8,7 @@ let movies = [
     genre: "Thriller",
     year: "2014",
     rating: "7.4",
-    picture:"assets/john-wick.jpeg",
+    picture:"assets/John-wick.jpeg",
     isWatched: true,
     isFavorite: true,
 },
@@ -386,6 +386,8 @@ movieContainer.addEventListener("click", function(event) {
     }
 
     displayStats();
+showFavorites();
+
 });
 
 
@@ -496,6 +498,7 @@ myMovies.forEach(function(movie) {
 
     myListPage.appendChild(movieCopy);
 });
+
 
 //Favorite page
 const favoritePage = document.getElementById("FavoriteList");
