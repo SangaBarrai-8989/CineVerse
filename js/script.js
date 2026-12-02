@@ -4,7 +4,7 @@ console.log("welcome");
 
 let movies = [
     {
-    title: "John wick",
+    title: "John Wick",
     genre: "Thriller",
     year: "2014",
     rating: "7.4",
