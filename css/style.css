@@ -977,3 +977,24 @@ body.dark #collectionTitle {
 #dashboard #mylistpreview .movie-card[hidden] {
     display: none !important;
 }
+
+#mylistpreview,
+#myListMovies {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+@media (max-width: 900px) {
+    #mylistpreview,
+    #myListMovies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #mylistpreview,
+    #myListMovies {
+        grid-template-columns: 1fr;
+    }
+}
