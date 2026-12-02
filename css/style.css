@@ -977,3 +977,75 @@ body.dark #collectionTitle {
 #dashboard #mylistpreview .movie-card[hidden] {
     display: none !important;
 }
+
+
+/* My List + Explore Poster Fix */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.movie-grid .movie-card {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #111;
+    box-sizing: border-box;
+}
+
+.movie-grid .movie-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Keep information above poster */
+.movie-grid .movie-card > :not(img) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Dark gradient only for text readability */
+.movie-grid .movie-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(0, 0, 0, 0.75) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Remove solid dark information panel */
+.movie-grid .movie-info,
+.movie-grid .card-info,
+.movie-grid .movie-details {
+    background: transparent;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+}
