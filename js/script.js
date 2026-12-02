@@ -8,7 +8,7 @@ let movies = [
     genre: "Thriller",
     year: "2014",
     rating: "7.4",
-    picture:"assets/John wick.jpeg",
+    picture:"assets/John-wick.jpeg",
     isWatched: true,
     isFavorite: true,
 },
