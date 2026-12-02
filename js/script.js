@@ -8,7 +8,7 @@ let movies = [
     genre: "Thriller",
     year: "2014",
     rating: "7.4",
-    picture:"assets/John-wick.jpeg",
+    picture:"assets/John wick.jpeg",
     isWatched: true,
     isFavorite: true,
 },
@@ -445,7 +445,10 @@ function updateMovieData(card) {
         movie.isWatched = card.dataset.status === "watched";
         movie.isFavorite = card.dataset.favorite === "yes";
     }
-syncMovieViews
+   
+displayStats();
+showFavorites();
+
 }
 
  
@@ -593,6 +596,8 @@ myListPage.addEventListener("click", function(event) {
         }
 
     }
+  
+updateMovieData(movie);
 
 });
 

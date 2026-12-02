@@ -344,7 +344,7 @@ form button:hover {
     gap: 15px;
   }
 
-  #mylistpreview.movie-card img {
+  #mylistpreview .movie-card img {
     height: 220px;
     object-fit: cover;
   }
