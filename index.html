@@ -17,29 +17,32 @@
         
     <nav class="Navigation--">
         <button class="nav-btn active" data-page="dashboard">
-            Dashboard
+            🏠Dashboard
         </button>
 
        <button class="nav-btn" data-page="my-list">
-        My List
+        🎬 My List
        </button>
 
        <button class="nav-btn" data-page="favorites">
-         Favorites
+         ❤️ Favorites
        </button>
 
        <button class="nav-btn" data-page="explore">
-         Explore
+         🔍 Explore
        </button>
 
        <button class="nav-btn" data-page="about">
-         About
+         ℹ️ About
        </button>
 
        <button class="nav-btn" data-page="settings">
-         Settings
+         ⚙️ Settings
        </button>
-    </nav>
+    
+</nav>
+
+</aside>
 
     <!--Statistics-->
     <main class="main-content">
@@ -60,27 +63,340 @@
 
         <!--Dashboard Page-->
          <section id="dashboard" class="page active">
-            <h2>Welcome to CineVerse</h2> 
+            <h1>Welcome to CineVerse</h1> 
             <p>Discover, track and enjoy your favorite movies.</p>
 
                 <!--Featured Movie-->
                 <div class="featured-movie">
-                    <h3> Featured Movie</h3>
-                    <h2 id="featuredTittle"> Your Movie Universe</h2>
-                    <p id="featuredDescription">
-                        Explore amazing movies and create your own collection.
-                    </p>
+                   
+                    <div class="featured-text">
+                        <h1>Featured Movie</h1>
 
-                    <button id="featuredDetails" type="button">
+                        <h2 id="featuredTittle"> John Wick</h2>
+                     <p id="featuredDescription">
+                        Even the best movie</p>
+                        <p>The past always find him</p>
+
+                     <button id="featuredDetails" type="button">
                         View Details
-                    </button>
+                     </button>
+                    </div>
+
+                    <img src="assets/John wick.jpeg" alt="John Wick poster">
+                    </div>
+                  
+                <!--Your Movie Universe-->
+
+                 <div class="stat-section">
+                     <h2 id="collectionTitle">My movie collection</h2>
+                    
+                <div class="stats">
+              
+                    <div class="stat-card">
+                        <p>🎬 All movies</p>
+                        <h2>12</h2>
+                    </div>
+
+                <!--Watched-->
+                <div class="stat-card">
+                    <p>✅ Watched</p>
+                    <h2>0</h2>
                 </div>
 
-                <h2>In My List</h2>
-                <div id="mylistpreview" class="Movie-grid"></div>
+                <!--Favorites-->
+                <div class="stat-card">
+                    <p>❤️ Favorites</p>
+                    <h2>0</h2>
+                </div>
 
-                <h2>Trending this Week</h2>
-                <div id="trendingMovies" class="movie-grid"></div>
+                <!--Watch later-->
+                <div class="stat-card">
+                    <p>🕒 Watch later</p>
+                    <h2>0</h2>
+                </div>
+            </div>
+            </div>  
+            <!--My list-->
+
+             <div class="section-heading">
+    <h2>In My List</h2>
+    <a href="#my-list" id="seeAllLink" class="see-all">See all</a>
+</div> 
+
+
+                <!-- Movie Filters -->
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Watched</button>
+                <button class="filter-btn">Favorites</button>
+                <button class="filter-btn">Watch later</button>
+        </div>
+
+                <div id="mylistpreview" class="movie-grid">
+                    <!--John Wick-->
+                
+                <div class="movie-card" data-status="watched" data-favorire="yes">
+                    <img src="assets/John Wick.jpeg" alt="John Wick poster">
+                    <div class="card-overlay">
+                        <div class="top-icons">
+                            <span class="rating-badge">⭐7.4</span>
+                            <span class="heart-icon">❤</span>
+                        </div>
+                        <div class="movie-details">
+                            <h3>John Wick</h3>
+                            <p>⭐ 7.4/10</p>
+                            <p>American</p>
+
+                            <div class="tags">
+                                <span>Thriller</span>
+                                <span>2014</span>
+                                <button class="status-btn">watched</button>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                 
+<!-- The Maze Runner -->
+
+<div class="movie-card" data-status="watched" data-favorite="yes">
+    <img src="assets/The Maze Runner.jpeg" alt="The Maze Runner poster">
+    <div class="card-overlay">
+        <div class="top-icons">
+            <span class="rating-badge">⭐ 6.9</span>
+            <span class="heart-icon">❤️</span>
+        </div>
+
+        <div class="movie-details">
+            <h3>The Maze Runner</h3>
+            <p>⭐ 6.9/10</p>
+            <p>American</p>
+
+            <div class="tags">
+                <span>Sci-Fi</span>
+                <span>2014</span>
+                <button class="status-btn">watched</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+                  <!--Wolf Movie-->
+
+                  <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/Wolf.jpeg" alt="Wolf movie poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐ 8.7</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                        <div class="movie-details">
+                            <h3>Wolf</h3>
+                            <p>⭐8.7/10</p>
+                            <p>Turkish</p>
+                        </div>
+                        <div class="tags">
+                            <span>Action</span>
+                            <span>2018</span>
+                            <button class="status-btn">watch later</button>
+                        </div>
+                    </div>
+                  </div>
+
+                  <!--Titanic-->
+                  <div class="movie-card" data-status="watched" data-favorite="yes">
+                    <img src="assets/Titanic.jpeg" alt="Titanic poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐ 7.9</span>
+                            <span class="heart-icon">❤️</span>
+                        </div>
+                        <div class="movie-details">
+                           <h3>Titanic</h3>
+                           <p>⭐7.9/10</p>
+                           <p>American</p>
+                        </div>
+                        <div class="tags">
+                            <span>Drama</span>
+                            <span>1997</span>
+                            <button class="status-btn">watched</button>
+                        </div>
+                    </div>
+                </div>
+                    
+                <!--The Butterfly's Dream-->
+                <div class="movie-card" data-status="watched" data-favorite="yes">
+                <img src="assets/The Butterfly's Dream.jpeg" alt="The Butterfly's Dream poster">
+                <div class="card-overlay">
+                    <div class="card-icons">
+                        <span class="rating-badge">⭐9/10</span>
+                        <span class="heart-icon">❤️</span>
+                </div>
+                <div class="movie-details">
+                    <h3>The Butterfly's Dream</h3>
+                    <p>⭐ 9/10</p>
+                    <p>Turkish</p>
+                  </div>
+                    <div class="tags">
+                        <span>Historical Drama</span>
+                        <span>2013</span>
+                        <button class="status-btn">watched</button>
+                    </div>
+                </div>
+                </div>
+
+                 <!--The Mountain ||-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/The Mountain ||.jpeg" alt="The Mountain || poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐ 8.1</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                    <div class="movie-details">
+                    <h3>The Mountain ||</h3>
+                    <p>⭐ 8.1/10</p>
+                    <p>Turkish</p>
+                   </div>
+                    <div class="tags">
+                        <span>War</span>
+                        <span>2016</span>
+                        <button class="status-btn">watch later</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+              <!-- Explore Movies -->
+     
+<div class="section-heading">
+    <h2>Explore Movies</h2>
+    <a href="#explore" class="see-all">Browse the latest movie</a>
+</div>
+             <div id="exploreMovies" class="movie-grid">
+                <!--Athena A.I-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/Athena.jpeg" alt="Athena A.I poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐ 5</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                        <div class="movie-details">
+                    <h3>Athena A.I</h3>
+                    <p>⭐5/10</p>
+                    <p>American</p>
+                   </div>
+                    <div class="tags">
+                        <span>sci-Fic</span>
+                        <span>2026</span>
+                        <button class="status-btn">watch later</button>
+                    </div>
+                </div>
+            </div>
+
+                <!--Coyote vs Acme-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/Coyote vs Acme.jpeg" alt="Coyote vs Acme poster">
+                <div class="card-overlay">
+                    <div class="card-icons">
+                        <span class="rating-badge">⭐6.2</span>
+                        <span class="heart-icon">♡</span>
+                    </div>
+                    <div class="movie-details">
+                    <h3>Coyote vs Acme</h3>
+                    <p>⭐ 6.2/10</p>
+                    <p>American</p>
+                  </div>
+                    <div class="tags">
+                        <span>Comedy</span>
+                        <span>2026</span>
+                        <button class="status-btn">watch later</button>
+                    </div>
+                </div>
+            </div>
+                
+                  <!--Mercy-->
+                <div class="movie-card" data-status="watched" data-favorite="yes">
+                    <img src="assets/Mercy.jpeg" alt="Mercy poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                        <span class="rating-badge">⭐6.3</span>
+                        <span class="heart-icon">♡</span>
+                        </div>
+                        <div class="movie-details">
+                    <h3>Mercy</h3>
+                    <p>⭐6.3/10</p>
+                    <p>American</p>
+                   </div>
+                    <div class="tags">
+                        <span>Sci-Fic</span>
+                        <span>2026</span>
+                        <button class="status-btn">watched</button>
+                    </div>
+                </div>
+              </div>
+
+                <!--Mortal Kombat-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/Mortal Kombat ||.jpeg" alt="Mortal Kombat || poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐5.8</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                        <div class="movie-details">
+                    <h3>Mortal Kombat</h3>
+                    <p>⭐ 5.8/10</p>
+                    <p>Australian</p>
+                 </div>
+                <div class="tags">
+                    <span>Adventure</span>
+                    <span>2026</span>
+                    <button class="status-btn">watch later</button>
+                </div>    
+                </div>
+          </div>
+          
+                <!--SuperGirl-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/SuperGirl.jpeg" alt="SuperGirl poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐5.9</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                    <div class="movie-details">
+                    <h3>SuperGirl</h3>
+                    <p>⭐5.9/10</p>
+                    <p>American</p>
+                    </div>
+                <div class="tags">
+                    <span>Fantasy</span>
+                    <span>2026</span>
+                    <button class="status-btn">watch later</button>
+                </div>
+                </div>
+             </div>  
+                <!--THE SUPER MARIO GALAXY-->
+                <div class="movie-card" data-status="watch-later" data-favorite="no">
+                    <img src="assets/The Super Mario Galaxy.jpeg" alt="The Super Mario Galaxy poster">
+                    <div class="card-overlay">
+                        <div class="card-icons">
+                            <span class="rating-badge">⭐7</span>
+                            <span class="heart-icon">♡</span>
+                        </div>
+                    <div class="movie-details">
+                    <h3>The Super Mario Galaxy</h3>
+                    <p>⭐7/10</p>
+                    <p>Japanese</p>
+                    </div>
+                    <div class="tags">
+                        <span>Animation</span>
+                        <span>2026</span>
+                        <button class="status-btn">watch later</button>
+                    </div>
+                </div>
+                </div>  
+            </div>
          </section>
 
          <!-- My List Page -->
@@ -113,7 +429,7 @@
                 <option value="tittle">Tittle A-Z</option>
             </select>
 
-            <div id="movielist" class="moviegrid"></div>
+            <div id="myListMovies" class="movie-grid"></div>
           </section>
 
           <!--Favorite Page-->
@@ -133,8 +449,7 @@
                 type="text"
                 id="movieTittle"
                 required
-                >
-
+                  >
                 <label for="movieYear">release Year</label>
                 <input
                 type="number"
@@ -144,11 +459,15 @@
                 required
                 >
 
-                <label for="moviesGenre">genre</label>
+                <label for="moviesGenre">Genre</label>
                 <select id="movieGenre" required>
                     <option value="">select Genre</option>
                     <option value="Action">Action</option>
-                    <option value="Comedy">comedy</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Fantasy">Fantasy</option>
+                     <option value="Adventure">Adventure</option>
                 </select>
 
                 <label for="movieRating">Rating (1-10)</label>
@@ -166,9 +485,10 @@
 
             <label for="movieposter">Poster Image</label>
             <input
-            type="file"
+            type="text"
             id="movieposter"
-            accept="image/*"
+            placeholder="Movie poster URL"
+            required
             >
 
             <button type="submit">Add Movie</button>
@@ -176,7 +496,7 @@
             </form>
 
             <h2>Discover Movies Online</h2>
-            <div id="Explorereults" class="movie-grid"></div>
+            <div id="ExploreMovieCards" class="movie-grid"></div>
           </section>
 
           <!--About Page-->
