@@ -292,7 +292,7 @@ aside {
     cursor: pointer;
 }
 
-.filer-btn.active {
+.filter-btn.active {
     background-color: skyblue;
     color: navy;
 }
@@ -1048,4 +1048,37 @@ body.dark #collectionTitle {
     .movie-grid {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* Fix ONLY the six My List movie cards */
+
+#mylistpreview .movie-card,
+#my-list #myListMovies .movie-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Make posters fill the cards */
+#mylistpreview .movie-card > img,
+#my-list #myListMovies .movie-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Remove extra dark layer */
+#mylistpreview .movie-card::after,
+#my-list #myListMovies .movie-card::after {
+    display: none;
+}
+
+/* Keep a very light shadow for readable text */
+#mylistpreview .movie-card .card-overlay,
+#my-list #myListMovies .movie-card .card-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.25),
+        transparent 35%
+    );
 }
