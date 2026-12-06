@@ -443,14 +443,49 @@ function updateMovieData(card) {
         return item.title.toLowerCase() === title.toLowerCase();
     });
 
-    if (movie) {
-        movie.isWatched = card.dataset.status === "watched";
-        movie.isFavorite = card.dataset.favorite === "yes";
+    if (!movie) {
+        console.warn("Movie not found:", title);
+        return;
     }
-   
-displayStats();
-showFavorites();
 
+    movie.isWatched = card.dataset.status === "watched";
+    movie.isFavorite = card.dataset.favorite === "yes";
+
+    syncMovieCards(movie);
+
+    displayStats();
+    showFavorites();
+}
+
+function syncMovieCards(movie) {
+
+    document.querySelectorAll(".movie-card").forEach(function(item) {
+
+        const heading = item.querySelector("h3");
+
+        if (!heading) return;
+
+        if (heading.textContent.trim().toLowerCase() !==
+            movie.title.toLowerCase()) return;
+
+        item.dataset.status =
+            movie.isWatched ? "watched" : "watch-later";
+
+        item.dataset.favorite =
+            movie.isFavorite ? "yes" : "no";
+
+        const heart = item.querySelector(".heart-icon");
+        const button = item.querySelector(".status-btn");
+
+        if (heart) {
+            heart.textContent = movie.isFavorite ? "❤️" : "♡";
+        }
+
+        if (button) {
+            button.textContent = movie.isWatched
+                ? "Watched" : "Watch Later";
+        }
+    });
 }
 
  
@@ -514,6 +549,7 @@ const favoriteMovies = document.querySelectorAll(
 favoriteMovies.forEach(function(movie) {
 
     const movieCopy = movie.cloneNode(true);
+    movieCopy.hidden = false;
 
     favoritePage.appendChild(movieCopy);
 });
@@ -658,3 +694,33 @@ dashboardFilters.forEach(function(button) {
 
 });
 
+//Add movie form 
+
+const addMovieForm = document.getElementById("addMovieform");
+
+addMovieForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newMovie = {
+        title: document.getElementById("movieTittle").value,
+        year: Number(document.getElementById("movieyear").value),
+        genre: document.getElementById("movieGenre").value,
+        rating: Number(document.getElementById("movieRating").value),
+        plot: document.getElementById("movieplot").value,
+        picture: document.getElementById("movieposter").value.trim(),
+        isWatched: false,
+        isFavorite: false
+    };
+
+    movies.push(newMovie);
+
+    displayCards();
+    displayStats();
+
+    addMovieForm.reset();
+
+    document.getElementById("formMessage").textContent =
+        "Movie added successfully!";
+
+});
