@@ -19,6 +19,10 @@
         <button class="nav-btn active" data-page="dashboard">
             🏠Dashboard
         </button>
+       
+        <button class="nav-btn" data-page="my-movies">
+   🎞️ My Movies
+</button>
 
        <button class="nav-btn" data-page="my-list">
         🎬 My List
@@ -43,47 +47,79 @@
 </nav>
 
 </aside>
+<main class="main-content">
+            <!-- Dashboard Page -->
+<section id="dashboard" class="page active">
+    <header class="topbar">
+        <form id="cineSearchForm" role="search">
+            <input id="cineSearchInput" type="search"
+                   placeholder="Search movies..." aria-label="Movie title" required>
+            <button type="submit">Search</button>
+        </form>
 
-    <!--Statistics-->
-    <main class="main-content">
+        <div class="cv-header-controls">
+    <button id="themeToggle" type="button" aria-label="Switch to dark mode">🌙</button>
 
-        <!--Header-->
-        <header class="topbar">
-            <input
-            type="search"
-            id="searchInput"
-            placeholder="Search movies..."
-            aria-label="Search movies"
-            >
+    <details id="cvNotifications">
+        <summary aria-label="Notifications" title="Notifications">
+            <span aria-hidden="true">🔔</span>
+        </summary>
 
-            <button id="themeToggle" type="button">
-                Change Theme
-            </button>
-        </header>
+        <div class="cv-notifications-panel">
+            <h2>Notifications</h2>
+            <p id="cvNotificationsEmpty">No notifications yet.</p>
+            <ul id="cvNotificationsList"></ul>
+        </div>
+    </details>
 
-        <!--Dashboard Page-->
-         <section id="dashboard" class="page active">
+    <span id="cvNotificationStatus" class="cv-screen-reader" role="status"></span>
+</div>
+
+         <button id="cvProfileOpen" type="button" aria-label="Open your profile"
+        aria-haspopup="dialog" aria-controls="cvProfileDialog">
+    <img id="cvProfileThumb" src="assets/Sanga-profile.jpeg" alt="">
+</button>
+    </header>
+
+    <p id="cineSearchStatus" role="status"></p>
+    <div id="cineSearchResults"></div>
             <h1>Welcome to CineVerse</h1> 
             <p>Discover, track and enjoy your favorite movies.</p>
+              
+                <!-- Featured Movie carousel -->
+<section class="featured-showcase" aria-labelledby="featuredLabel">
+    <div class="featured-movie" id="featuredMovie">
+        <div class="featured-text">
+            <h2 id="featuredLabel">Featured Movie</h2>
+            <h3 id="featuredMovieTitle"></h3>
+            <div id="featuredMovieInfo"></div>
+            <p id="featuredMoviePlot"></p>
 
-                <!--Featured Movie-->
-                <div class="featured-movie">
-                   
-                    <div class="featured-text">
-                        <h1>Featured Movie</h1>
+            <div class="featured-actions">
+                <button id="featuredTrailer" type="button" hidden>▶ Watch Trailer</button>
+                <button id="featuredDetails" type="button" disabled>View Details</button>
+                <button id="featuredList" type="button" disabled>＋ My List</button>
+            </div>
+        </div>
+    </div>
 
-                        <h2 id="featuredTittle"> John Wick</h2>
-                     <p id="featuredDescription">
-                        Even the best movie</p>
-                        <p>The past always find him</p>
+    <div class="featured-bar">
+        <h3>Featured films</h3>
+        <div class="featured-controls">
+            <button id="featuredPrev" type="button">‹ Previous</button>
+            <button id="featuredPause" type="button">Ⅱ Pause</button>
+            <button id="featuredNext" type="button">Next ›</button>
+        </div>
+    </div>
 
-                     <button id="featuredDetails" type="button">
-                        View Details
-                     </button>
-                    </div>
+    <div id="featuredPosters" aria-label="Choose a featured movie"></div>
 
-                    <img src="assets/John-wick.jpeg" alt="John Wick poster">
-                    </div>
+    <dialog id="featuredTrailerDialog">
+        <form method="dialog"><button>Close trailer</button></form>
+        <p id="featuredTrailerStatus" role="status"></p>
+        <iframe id="featuredTrailerFrame" title="Movie trailer" allowfullscreen hidden></iframe>
+    </dialog>
+</section>
                   
                 <!--Your Movie Universe-->
 
@@ -117,7 +153,7 @@
             </div>
             </div>  
             <!--My list-->
-
+             <div id="oldDashboardPreviews" hidden>
              <div class="section-heading">
     <h2>In My List</h2>
     <a href="#my-list" id="seeAllLink" class="see-all">See all</a>
@@ -136,7 +172,7 @@
                     <!--John Wick-->
                 
                 <div class="movie-card" data-status="watched" data-favorite="yes">
-                    <img src="assets/John-wick.jpeg" alt="John Wick poster">
+                    <img src="assets/John%20wick.jpeg" alt="John Wick poster">
                     <div class="card-overlay">
                         <div class="top-icons">
                             <span class="rating-badge">⭐7.4</span>
@@ -397,7 +433,17 @@
                 </div>
                 </div>  
             </div>
+            </div>
+            <div id="dashboardPopular">
+    <h1>Popular Movies</h1>
+    <div id="popularMovieCards" class="movie-grid"></div>
+</div>
          </section>
+          
+         <section id="my-movies" class="page" hidden>
+    <h1>My Movies</h1>
+    <div id="myMovieCards" class="movie-grid"></div>
+</section>
 
          <!-- My List Page -->
           <section id="my-list" class="page" hidden>
@@ -485,7 +531,7 @@
 
             <label for="movieposter">Poster Image</label>
             <input
-            type="text"
+            type="url"
             id="movieposter"
             placeholder="Movie poster URL"
             required
@@ -494,76 +540,223 @@
             <button type="submit">Add Movie</button>
             <p id="formMessage" role="status"></p>
             </form>
-
-            <h2>Discover Movies Online</h2>
-            <div id="ExploreMovieCards" class="movie-grid"></div>
+          
+            <h2 id="exploreHeading">Explore Movies</h2>
+<button id="showPopular" type="button">Show popular movies</button>
+<p id="exploreStatus" role="status"></p>
+<div id="ExploreMovieCards" class="movie-grid"></div>
+<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
           </section>
 
           <!--About Page-->
-          <section id="about" class="page" hidden>
-            <h2>About CineVerse</h2>
-            <p>
-                CineVerse is a personal movie diary where you can discover movies, track what you watch, write reviews, and save your favorites.
-            </p>
-          </section>
+         
+<section id="about" class="page" hidden>
+
+    <h2 class="about-title">About CineVerse</h2>
+
+    <div class="about-banner">
+        <h1>Your personal<br>movie universe.</h1>
+    </div>
+
+   
+<div class="about-card">
+    <h3>Our Story</h3>
+
+    <p>
+        CineVerse was created from a passion for cinema
+        and technology. Our goal is to provide movie
+        lovers with a personal space where they can
+        discover, organize, and enjoy their favorite films.
+    </p>
+
+    <p>
+        Every movie tells a story, and CineVerse helps
+        you keep track of your own cinematic journey.
+    </p>
+</div>
+
+<div class="about-card">
+    <h3>Welcome to CineVerse</h3>
+
+    <p>
+        CineVerse is your personal movie diary designed
+        to make discovering and organizing movies
+        simple and enjoyable.
+    </p>
+
+    <ul class="about-features">
+
+        <li>🏠 <strong>Dashboard:</strong>
+            Discover popular and featured movies.
+        </li>
+
+        <li>🎞️ <strong>My Movies:</strong>
+            Browse the CineVerse movie collection.
+        </li>
+
+        <li>🎬 <strong>My List:</strong>
+            Save and manage movies you want to watch.
+        </li>
+
+        <li>❤️ <strong>Favorites:</strong>
+            Keep your favorite movies in one place.
+        </li>
+
+        <li>🔍 <strong>Explore:</strong>
+            Discover new movies and expand your collection.
+        </li>
+
+        <li>✅ <strong>Watch Status:</strong>
+            Keep track of watched and unwatched movies.
+        </li>
+
+        <li>▶️ <strong>Movie Details:</strong>
+            View trailers, ratings, genres, release
+            years, and movie descriptions.
+        </li>
+
+        <li>👤 <strong>Personal Profile:</strong>
+            Create and customize your profile.
+        </li>
+
+        <li>🌙 <strong>Appearance:</strong>
+            Switch between light and dark themes.
+        </li>
+
+        <li>⚙️ <strong>Settings:</strong>
+            Manage your TMDB API connection.
+        </li>
+
+    </ul>
+</div>
+
+    <p class="about-credit">
+        Powered by TMDB
+    </p>
+
+</section>
+
           <!--Setting Page-->
-          <section id="settings" class="page" hidden>
-            <h2>Settings</h2>
+         <section id="settings" class="page" hidden>
+    <h2>Settings</h2>
 
-            <label for="apikey">TMDB API key</label>
-            <input 
-                type="password"
-                id="apikey"
-                placeholder="Enter Your TMDB API key"
-                autocomplete="off"
-                >
+    <div class="cv-settings-grid">
+        <div class="cv-settings-left">
+           
+            <section class="cv-settings-card" aria-labelledby="cvSettingsProfileTitle">
+                <h3 id="cvSettingsProfileTitle">Profile</h3>
 
-                <button id="saveapikey" type="button">
-                    save settings
-                </button>
+                <div class="cv-settings-profile">
+                    <img id="cvSettingsPhoto" src="assets/sanga-profile.jpeg" alt="">
+                    <div>
+                        <strong id="cvSettingsName">Sanga Barrai</strong>
+                        <p id="cvSettingsHandle">@SangaNoir</p>
+                    </div>
+                    <button id="cvSettingsEdit" type="button">Edit profile</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="cv-settings-card" aria-labelledby="cvTmdbTitle">
+            <div class="cv-settings-heading">
+                <h3 id="cvTmdbTitle">TMDB Connection</h3>
+                <span id="cvTmdbStatus">Not configured</span>
+            </div>
+
+            <form id="cvTmdbForm">
+                <label for="apikey">TMDB API key</label>
+
+                <div class="cv-settings-key">
+                    <input id="apikey" type="password"
+                           placeholder="Enter your TMDB API key"
+                           autocomplete="off" spellcheck="false" required>
+                    <button id="cvTmdbShow" type="button" aria-controls="apikey">
+                        Show
+                    </button>
+                </div>
+
+                <button id="saveapikey" type="submit">Save &amp; Test</button>
                 <p id="settingsmessage" role="status"></p>
-          </section>
+            </form>
+        </section>
+    </div>
+</section>
     </main>
 
     <!--Movie Details popup-->
-    <dialog id="moviedialog">
-        <button id="closedialog" type="button"
-        aria-label="close Details">X</button>
+   <dialog id="moviedialog" aria-labelledby="detailTitle">
+    <form method="dialog">
+        <button class="movie-dialog-close" aria-label="Close movie details" autofocus>
+            ×
+        </button>
+    </form>
 
-        <h2 id="detailTitle"></h2>
-        <p id="detailplot"></p>
+    <div class="movie-dialog-layout">
+        <div class="movie-dialog-poster">
+            <img id="detailPoster" alt="" hidden>
+            <span id="posterFallback">Poster unavailable</span>
+        </div>
 
-        <label for="reviewText">Your Review</label>
-        <textarea id="reviewText" rows="4"></textarea>
+        <div class="movie-dialog-info">
+            <h2 id="detailTitle"></h2>
 
-        <label for="detailRating">Your Rating</label>
-        <input 
-             type="number"
-             id="detailRating"
-             min="1"
-             max="10"
-             step="0.1"
+            <div class="movie-dialog-meta">
+                <span id="detailGenre"></span>
+                <span id="detailYear"></span>
+                <span id="detailMovieRating"></span>
+            </div>
 
-             >
+            <h3>About this movie</h3>
+            <p id="detailplot"></p>
+        </div>
+    </div>
+</dialog>
+   <!-- CineVerse profile drawer -->
+<dialog id="cvProfileDialog" aria-labelledby="cvProfileHeading">
+    <div class="cv-profile-heading">
+        <h2 id="cvProfileHeading">Your profile</h2>
+        <button id="cvProfileClose" type="button" aria-label="Close profile">×</button>
+    </div>
 
-             <div class="dialog-actions">
-                <button id="saveReviews" type="button">
-                    Save Review
-                </button>
+    <img id="cvProfilePhoto" src="assets/sanga-profile.jpeg" alt="Profile photo">
 
-                <button id="toggleWatched" type="button">
-                    Mark as Watched
-                </button>
+    <div id="cvProfileView">
+        <h3 id="cvProfileName"></h3>
+        <p id="cvProfileHandle"></p>
+        <p id="cvProfileGenres"></p>
 
-                <button id="toggleFavorite" type="button">
-                    Add to Favorites
-                </button>
+        <dl class="cv-profile-stats">
+            <div><dt>Watched</dt><dd id="cvProfileWatched">0</dd></div>
+            <div><dt>In My List</dt><dd id="cvProfileSaved">0</dd></div>
+        </dl>
 
-                <buttton id="removeMovie" type="button">
-                    remove Movie
-                </button>
-             </div>
-    </dialog>
+        <button id="cvProfileEdit" class="cv-profile-primary" type="button">
+            Edit profile
+        </button>
+    </div>
+
+    <form id="cvProfileForm" hidden>
+        <label for="cvProfileNameInput">Display name</label>
+        <input id="cvProfileNameInput" maxlength="40" required>
+
+        <label for="cvProfileHandleInput">Username</label>
+        <input id="cvProfileHandleInput" maxlength="25" required>
+
+        <label for="cvProfileGenresInput">Favorite genres</label>
+        <input id="cvProfileGenresInput" maxlength="80">
+
+        <label for="cvProfilePhotoInput">Change photo (optional)</label>
+        <input id="cvProfilePhotoInput" type="file"
+               accept="image/jpeg,image/png,image/webp">
+
+        <p id="cvProfileMessage" role="status"></p>
+
+        <div class="cv-profile-form-actions">
+            <button id="cvProfileCancel" type="button">Cancel</button>
+            <button class="cv-profile-primary" type="submit">Save profile</button>
+        </div>
+    </form>
+</dialog>
 
     <!--JavaScript file-->
     <script src="js/script.js"></script>
